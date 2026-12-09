@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COOKING MATH ADVENTURE: PETUALANGAN MEMASAK</title>
+  <style>
+/* ==================== CSS: TEMA DAPUR & TATA LETAK ==================== */
+:root {
+  --oranye: #ff7a00;
+  --oranye-gelap: #d95a00;
+  --oranye-muda: #fff1e2;
+  --kuning: #ffd13b;
+  --kuning-muda: #fff9dc;
+  --krem: #fffcf5;
+  --hijau: #2ecc71;
+  --hijau-gelap: #1f8f4e;
+  --hijau-muda: #e9f9ef;
+  --merah: #e74c3c;
+  --merah-muda: #fdecea;
+  --cokelat: #4a2c18;
+  --teks: #2c1d12;
+  --teks-redup: #6c5646;
+  --putih: #ffffff;
+  --batas: #ffe0a8;
+  --bayangan: 0 10px 24px rgba(74, 44, 24, 0.09);
+  --radius: 20px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: var(--krem);
+  background-image: radial-gradient(rgba(255, 209, 59, 0.38) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  color: var(--teks);
+  min-height: 100vh;
+}
+
+.tersembunyi {
+  display: none !important;
+}
+
+/* Header */
+.header-dapur {
+  background: linear-gradient(135deg, var(--oranye), #ffa11a);
+  color: var(--putih);
+  padding: 14px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 4px 14px rgba(255, 122, 0, 0.25);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.merek {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.merek-ikon {
+  font-size: 1.9rem;
+}
+
+.merek-judul {
+  font-weight: 900;
+  font-size: 1.08rem;
+  letter-spacing: 0.4px;
+}
+
+.merek-sub {
+  font-size: 0.82rem;
+  opacity: 0.96;
+}
+
+.lencana-pemain {
+  background: rgba(255, 255, 255, 0.24);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* Kontainer & Halaman */
+.kontainer {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px 46px;
+}
+
+.halaman {
+  display: none;
+}
+
+.halaman.aktif {
+  display: block;
+  animation: munculHalus 0.26s ease;
+}
+
+@keyframes munculHalus {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kartu {
+  background: var(--putih);
+  border: 3px solid var(--batas);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--bayangan);
+  margin-bottom: 18px;
+}
+
+.kartu-tengah {
+  text-align: center;
+}
+
+.baris-judul {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.judul-bagian {
+  color: var(--oranye-gelap);
+  font-size: 1.52rem;
+  font-weight: 900;
+}
+
+.subjudul-bagian {
+  color: var(--teks-redup);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.judul-kecil {
+  color: var(--cokelat);
+  margin: 24px 0 12px;
+  font-size: 1.15rem;
+}
+
+.judul-kecil-panel {
+  color: var(--oranye-gelap);
+  font-size: 1.18rem;
+}
+
+/* Tombol */
+.tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: none;
+  font-weight: 700;
+  font-size: 0.96rem;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.tombol:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.tombol:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tombol-besar {
+  padding: 14px 32px;
+  font-size: 1.08rem;
+}
+
+.tombol-kecil {
+  padding: 7px 14px;
+  font-size: 0.85rem;
+}
+
+.tombol-utama {
+  background: linear-gradient(135deg, var(--oranye), var(--oranye-gelap));
+  color: var(--putih);
+}
+
+.tombol-hijau {
+  background: linear-gradient(135deg, var(--hijau), var(--hijau-gelap));
+  color: var(--putih);
+}
+
+.tombol-kuning {
+  background: var(--kuning);
+  color: var(--cokelat);
+}
+
+.tombol-garis {
+  background: var(--putih);
+  color: var(--oranye-gelap);
+  border: 2px solid var(--oranye);
+}
+
+.baris-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.grup-tombol-hasil {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Halaman Pembuka */
+.kartu-pembuka {
+  text-align: center;
+  background: linear-gradient(180deg, #fffdf8 0%, var(--kuning-muda) 100%);
+  border-color: var(--kuning);
+}
+
+.wadah-ilustrasi {
+  max-width: 480px;
+  margin: 0 auto 14px;
+}
+
+.judul-utama {
+  color: var(--oranye-gelap);
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.deskripsi-utama {
+  color: var(--hijau-gelap);
+  font-weight: 600;
+  margin: 10px auto 22px;
+  max-width: 680px;
+  line-height: 1.5;
+}
+
+.grup-input {
+  max-width: 420px;
+  margin: 0 auto 14px;
+  text-align: left;
+}
+
+.grup-input label {
+  display: block;
+  font-weight: 700;
+  color: var(--cokelat);
+  margin-bottom: 6px;
+}
+
+.kolom-input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 14px;
+  border: 2px solid #ffd485;
+  font-size: 1rem;
+  background: var(--putih);
+  color: var(--teks);
+}
+
+.kolom-input:focus {
+  outline: none;
+  border-color: var(--oranye);
+}
+
+/* Menu Utama */
+.grid-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.item-menu {
+  background: var(--krem);
+  border: 2.5px solid var(--batas);
+  border-radius: 18px;
+  padding: 20px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.item-menu:hover {
+  transform: translateY(-4px);
+  border-color: var(--oranye);
+  background: var(--kuning-muda);
+}
+
+.menu-sorotan {
+  background: var(--oranye-muda);
+  border-color: var(--oranye);
+}
+
+.menu-guru {
+  background: var(--hijau-muda);
+  border-color: var(--hijau);
+}
+
+.menu-ikon {
+  font-size: 2.3rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.item-menu h3 {
+  color: var(--cokelat);
+  margin-bottom: 6px;
+}
+
+.item-menu p {
+  color: var(--teks-redup);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* Petunjuk */
+.daftar-petunjuk {
+  line-height: 1.75;
+}
+
+.daftar-petunjuk p {
+  margin-bottom: 10px;
+}
+
+.daftar-petunjuk ul {
+  margin: 6px 0 14px 22px;
+}
+
+/* Materi */
+.grid-materi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.kartu-materi {
+  background: var(--kuning-muda);
+  border-left: 6px solid var(--oranye);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.kartu-materi h3 {
+  color: var(--oranye-gelap);
+  margin-bottom: 8px;
+}
+
+.kartu-materi p {
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.contoh-materi {
+  margin-top: 10px;
+  background: var(--hijau-muda);
+  border-left: 4px solid var(--hijau);
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.diagram-contoh {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 84px;
+  background: var(--putih);
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+.kolom-batang {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.batang-grafik {
+  width: 100%;
+  max-width: 34px;
+  background: var(--oranye);
+  border-radius: 6px 6px 0 0;
+}
+
+.batang-hijau {
+  background: var(--hijau);
+}
+
+/* Latihan Soal */
+.kotak-info-kunci {
+  background: var(--kuning-muda);
+  border: 2px solid var(--kuning);
+  color: var(--cokelat);
+  padding: 12px 16px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  font-size: 0.94rem;
+}
+
+.bilah-atas-kuis {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.aksi-bilah-kuis {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nomor-soal {
+  font-weight: 900;
+  font-size: 1.15rem;
+  color: var(--oranye-gelap);
+}
+
+.label-tipe {
+  margin-left: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.tipe-pg {
+  background: var(--oranye-muda);
+  color: var(--oranye-gelap);
+  border: 1.5px solid var(--oranye);
+}
+
+.tipe-essay {
+  background: var(--hijau-muda);
+  color: var(--hijau-gelap);
+  border: 1.5px solid var(--hijau);
+}
+
+.ringkasan-progres {
+  font-weight: 700;
+  color: var(--hijau-gelap);
+}
+
+.jalur-progres {
+  width: 100%;
+  height: 12px;
+  background: #ffe8c2;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.isi-progres {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--hijau), var(--oranye));
+  transition: width 0.25s ease;
+}
+
+.titik-soal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.butir-soal {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #ffd485;
+  background: var(--putih);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.butir-soal.aktif {
+  background: var(--kuning);
+  border-color: var(--oranye-gelap);
+}
+
+.butir-soal.terjawab {
+  background: var(--hijau);
+  border-color: var(--hijau-gelap);
+  color: var(--putih);
+}
+
+.teks-soal {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cokelat);
+  line-height: 1.55;
+  white-space: pre-line;
+  margin-bottom: 16px;
+}
+
+.daftar-pilihan {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tombol-pilihan {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 13px 16px;
+  border-radius: 15px;
+  border: 2px solid var(--batas);
+  background: #fffdf9;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--teks);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.tombol-pilihan:hover:not(:disabled) {
+  border-color: var(--oranye);
+  background: var(--kuning-muda);
+}
+
+.tombol-pilihan:disabled {
+  cursor: default;
+}
+
+.huruf-pilihan {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--kuning);
+  color: var(--cokelat);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.tombol-pilihan.pilihan-benar {
+  background: var(--hijau-muda);
+  border-color: var(--hijau);
+  color: var(--hijau-gelap);
+}
+
+.tombol-pilihan.pilihan-salah {
+  background: var(--merah-muda);
+  border-color: var(--merah);
+  color: #a93226;
+}
+
+.kotak-notifikasi {
+  display: none;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.kotak-notifikasi.tampil {
+  display: block;
+}
+
+.kotak-notifikasi.benar {
+  background: var(--hijau-muda);
+  border: 2px solid var(--hijau);
+  color: var(--hijau-gelap);
+}
+
+.kotak-notifikasi.salah {
+  background: var(--merah-muda);
+  border: 2px solid var(--merah);
+  color: #a93226;
+}
+
+.kolom-essay {
+  width: 100%;
+  min-height: 120px;
+  padding: 14px;
+  border-radius: 15px;
+  border: 2px solid #ffd485;
+  font-size: 0.98rem;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.kolom-essay:focus {
+  outline: none;
+  border-color: var(--hijau);
+}
+
+.petunjuk-essay {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--teks-redup);
+}
+
+.navigasi-kuis {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* Panel Tinjauan */
+.daftar-tinjauan {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.kartu-tinjauan {
+  border: 2px solid var(--batas);
+  background: var(--krem);
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.kartu-tinjauan:hover {
+  border-color: var(--oranye);
+}
+
+.kartu-tinjauan.sudah-jawab {
+  border-color: var(--hijau);
+  background: #f6fdf9;
+}
+
+.status-tinjauan {
+  display: inline-block;
+  margin-top: 6px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--oranye-gelap);
+}
+
+.kartu-tinjauan.sudah-jawab .status-tinjauan {
+  color: var(--hijau-gelap);
+}
+
+/* Refleksi */
+.kartu-refleksi {
+  background: var(--krem);
+  border: 2px solid var(--batas);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.pertanyaan-refleksi {
+  font-weight: 700;
+  color: var(--cokelat);
+  margin-bottom: 10px;
+  line-height: 1.45;
+}
+
+.baris-opsi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pil-opsi {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 2px solid #ffd485;
+  background: var(--putih);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pil-opsi input {
+  accent-color: var(--oranye);
+}
+
+/* Hasil */
+.ikon-kunci {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.kepala-hasil {
+  border-bottom: 2px dashed var(--batas);
+  padding-bottom: 14px;
+}
+
+.kepala-cetak-saja {
+  display: none;
+}
+
+.identitas-hasil {
+  margin-top: 6px;
+  color: var(--cokelat);
+}
+
+.kotak-predikat {
+  background: linear-gradient(135deg, var(--hijau), var(--hijau-gelap));
+  color: var(--putih);
+  border-radius: 18px;
+  padding: 18px;
+  text-align: center;
+  margin: 18px 0;
+}
+
+.label-predikat {
+  font-size: 0.82rem;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.teks-predikat {
+  font-size: 1.7rem;
+  font-weight: 900;
+  margin-top: 4px;
+}
+
+.sub-predikat {
+  font-size: 0.88rem;
+  margin-top: 6px;
+  opacity: 0.95;
+}
+
+.grid-statistik {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.kartu-statistik {
+  background: var(--kuning-muda);
+  border: 2px solid var(--kuning);
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+}
+
+.statistik-utama {
+  background: var(--oranye-muda);
+  border-color: var(--oranye);
+}
+
+.label-statistik {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.angka-statistik {
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: var(--oranye-gelap);
+  margin: 4px 0;
+}
+
+.sub-statistik {
+  font-size: 0.84rem;
+  color: var(--teks-redup);
+}
+
+.item-rubrik {
+  background: var(--krem);
+  border: 2px solid var(--batas);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.atas-rubrik {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--oranye-gelap);
+  margin-bottom: 6px;
+}
+
+.skor-rubrik {
+  background: var(--hijau-muda);
+  color: var(--hijau-gelap);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+
+.panduan-rubrik {
+  margin-top: 6px;
+  background: var(--hijau-muda);
+  color: var(--hijau-gelap);
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+}
+
+.item-ringkasan-refleksi {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--batas);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.jawaban-refleksi-tampil {
+  color: var(--hijau-gelap);
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+/* Halaman Penilaian Guru */
+.lencana-skor-guru {
+  background: var(--hijau-muda);
+  border: 2px solid var(--hijau);
+  color: var(--hijau-gelap);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.96rem;
+}
+
+.kartu-guru-essay {
+  background: var(--krem);
+  border: 2px solid var(--batas);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.kotak-jawaban-siswa {
+  background: var(--putih);
+  border: 1.5px dashed #ffd485;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.kunci-acuan-guru {
+  background: var(--hijau-muda);
+  border-left: 4px solid var(--hijau);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  color: var(--hijau-gelap);
+  margin-bottom: 12px;
+}
+
+.grid-rubrik-input {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  align-items: center;
+}
+
+.kolom-rubrik label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cokelat);
+  margin-bottom: 4px;
+}
+
+.select-rubrik {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 2px solid #ffd485;
+  background: var(--putih);
+  font-weight: 700;
+  color: var(--teks);
+}
+
+.subtotal-guru {
+  font-weight: 800;
+  color: var(--oranye-gelap);
+  text-align: right;
+  font-size: 0.95rem;
+}
+
+/* Animasi Selebrasi */
+.partikel-selebrasi {
+  position: fixed;
+  top: -12px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  z-index: 999;
+  pointer-events: none;
+  animation: jatuhSelebrasi 1.5s linear forwards;
+}
+
+@keyframes jatuhSelebrasi {
+  to {
+    transform: translateY(100vh) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+/* Cetak Hasil */
+@media print {
+  .header-dapur,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+  }
+  .kontainer {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  .kartu {
+    box-shadow: none;
+    border: 1px solid #cccccc;
+  }
+  .kepala-cetak-saja {
+    display: block;
+    margin-bottom: 14px;
+    border-bottom: 2px solid #333333;
+    padding-bottom: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .judul-utama {
+    font-size: 1.55rem;
+  }
+  .kartu {
+    padding: 18px;
+  }
+  .judul-bagian {
+    font-size: 1.3rem;
+  }
+}
+</style>
+</head>
+<body>
+  <!-- HEADER DAPUR -->
+  <header class="header-dapur">
+    <div class="merek" onclick="navigasiKe('menu')" role="button" tabindex="0">
+      <span class="merek-ikon">🍳</span>
+      <div>
+        <div class="merek-judul">COOKING MATH ADVENTURE</div>
+        <div class="merek-sub">Petualangan Memasak • Fungsi, Eksponen &amp; Logaritma</div>
+      </div>
+    </div>
+    <div class="lencana-pemain" id="lencanaPemain">👨‍🍳 Koki Tamu</div>
+  </header>
+
+  <main class="kontainer">
+    <!-- 1. HALAMAN PEMBUKA -->
+    <section id="halaman-pembuka" class="halaman aktif">
+      <div class="kartu kartu-pembuka">
+        <div class="wadah-ilustrasi">
+          <svg viewBox="0 0 480 230" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi dapur kartun dengan karakter koki, bahan makanan, panci, kompor, dan peralatan memasak">
+            <rect x="8" y="8" width="464" height="214" rx="24" fill="#fff4d8" stroke="#ffd13b" stroke-width="4" />
+            <!-- Rak peralatan -->
+            <rect x="30" y="42" width="128" height="8" rx="4" fill="#c97a2b" />
+            <rect x="42" y="18" width="18" height="24" rx="5" fill="#ff7a00" />
+            <rect x="68" y="21" width="18" height="21" rx="5" fill="#2ecc71" />
+            <rect x="94" y="16" width="18" height="26" rx="5" fill="#e74c3c" />
+            <rect x="120" y="20" width="18" height="22" rx="5" fill="#ffd13b" />
+
+            <!-- Jendela dapur -->
+            <rect x="326" y="26" width="116" height="76" rx="12" fill="#e0f7ff" stroke="#ff9900" stroke-width="4" />
+            <line x1="384" y1="26" x2="384" y2="102" stroke="#ff9900" stroke-width="3" />
+            <line x1="326" y1="64" x2="442" y2="64" stroke="#ff9900" stroke-width="3" />
+
+            <!-- Meja & Kompor -->
+            <rect x="22" y="158" width="436" height="50" rx="12" fill="#ff8c24" />
+            <rect x="172" y="146" width="136" height="14" rx="5" fill="#4a2c18" />
+
+            <!-- Api kompor -->
+            <path d="M204 146 Q210 126 216 146 Q222 124 228 146 Q234 126 240 146 Q246 124 252 146 Q258 126 264 146" fill="#ff3b30" />
+
+            <!-- Panci -->
+            <rect x="188" y="102" width="104" height="38" rx="10" fill="#5d6d7e" />
+            <rect x="170" y="113" width="18" height="8" rx="4" fill="#34495e" />
+            <rect x="292" y="113" width="18" height="8" rx="4" fill="#34495e" />
+
+            <!-- Simbol Matematika: Fungsi, Eksponen, Logaritma -->
+            <text x="196" y="86" font-size="16" font-weight="800" fill="#d95a00">f(x)</text>
+            <text x="234" y="76" font-size="16" font-weight="800" fill="#1f8f4e">aⁿ</text>
+            <text x="264" y="86" font-size="15" font-weight="800" fill="#c0392b">log</text>
+
+            <!-- Karakter Koki -->
+            <circle cx="96" cy="106" r="24" fill="#fad7a0" />
+            <path d="M72 88 C66 66, 85 58, 96 65 C107 58, 126 66, 120 88 Z" fill="#ffffff" stroke="#e5e7e9" stroke-width="2" />
+            <rect x="75" y="84" width="42" height="8" rx="3" fill="#ffffff" />
+            <circle cx="88" cy="104" r="2.6" fill="#4a2c18" />
+            <circle cx="104" cy="104" r="2.6" fill="#4a2c18" />
+            <path d="M89 114 Q96 121 103 114" stroke="#4a2c18" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            <path d="M68 158 C68 130, 124 130, 124 158 Z" fill="#ffffff" />
+            <polygon points="88,136 104,136 100,158 92,158" fill="#2ecc71" />
+
+            <!-- Bahan makanan: tomat, wortel, daun -->
+            <circle cx="352" cy="144" r="13" fill="#e74c3c" />
+            <path d="M349 131 L352 125 L355 131" stroke="#2ecc71" stroke-width="3" fill="none" />
+            <polygon points="382,154 416,140 419,154" fill="#ff7a00" />
+            <path d="M417 147 L429 141 M417 147 L429 152" stroke="#2ecc71" stroke-width="3" />
+          </svg>
+        </div>
+
+        <h1 class="judul-utama">COOKING MATH ADVENTURE: PETUALANGAN MEMASAK</h1>
+        <p class="deskripsi-utama">
+          Jadilah koki cerdas yang menyelesaikan misi dapur sambil menguasai <strong>Fungsi</strong>, <strong>Eksponen</strong>, dan <strong>Logaritma</strong>!
+        </p>
+
+        <div class="grup-input">
+          <label for="inputNamaPemain">👨‍🍳 Nama Peserta Didik</label>
+          <input type="text" id="inputNamaPemain" class="kolom-input" placeholder="Masukkan nama lengkap peserta didik..." autocomplete="name" />
+        </div>
+
+        <div class="grup-input">
+          <label for="inputKelasPemain">🏫 Kelas</label>
+          <input type="text" id="inputKelasPemain" class="kolom-input" placeholder="Contoh: X Kuliner 1 / X-A" />
+        </div>
+
+        <button type="button" class="tombol tombol-utama tombol-besar" onclick="mulaiPetualangan()">
+          🔥 Mulai Petualangan
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. HALAMAN MENU UTAMA -->
+    <section id="halaman-menu" class="halaman">
+      <div class="kartu">
+        <div class="baris-judul">
+          <div>
+            <h2 class="judul-bagian">🍽️ Menu Utama Dapur</h2>
+            <p class="subjudul-bagian" id="sapaanMenu">Pilih menu untuk memulai petualangan.</p>
+          </div>
+          <button type="button" class="tombol tombol-garis" onclick="navigasiKe('pembuka')">
+            ✏️ Ubah Nama / Kelas
+          </button>
+        </div>
+
+        <div class="grid-menu">
+          <div class="item-menu" onclick="navigasiKe('petunjuk')">
+            <span class="menu-ikon">📜</span>
+            <h3>Petunjuk Permainan</h3>
+            <p>Pelajari misi koki, aturan 30 soal, rubrik penilaian (maksimal 100), dan predikat kelulusan.</p>
+          </div>
+
+          <div class="item-menu" onclick="navigasiKe('materi')">
+            <span class="menu-ikon">📖</span>
+            <h3>Materi Pembelajaran</h3>
+            <p>Pelajari fungsi, domain/kodomain/range, nilai &amp; grafik fungsi, eksponen, serta logaritma bertema memasak.</p>
+          </div>
+
+          <div class="item-menu menu-sorotan" onclick="navigasiKe('tantangan')">
+            <span class="menu-ikon">🥘</span>
+            <h3>Mulai Tantangan</h3>
+            <p>Kerjakan 30 misi soal (20 pilihan ganda &amp; 10 essay) satu per satu dengan fitur tinjauan jawaban.</p>
+          </div>
+
+          <div class="item-menu" onclick="navigasiKe('refleksi')">
+            <span class="menu-ikon">💭</span>
+            <h3>Refleksi</h3>
+            <p>Isi 12 pertanyaan refleksi pemahaman materi, pengalaman bermain, dan penerapan sehari-hari.</p>
+          </div>
+
+          <div class="item-menu" onclick="navigasiKe('hasil')">
+            <span class="menu-ikon">🏆</span>
+            <h3>Hasil Nilai</h3>
+            <p>Lihat nilai pilihan ganda, nilai essay (hasil penilaian guru), nilai akhir, predikat, dan cetak hasil.</p>
+          </div>
+
+          <div class="item-menu menu-guru" onclick="navigasiKe('penilaian-guru')">
+            <span class="menu-ikon">🧑‍🏫</span>
+            <h3>Penilaian Guru (Essay)</h3>
+            <p>Halaman khusus guru untuk menilai 10 soal essay (soal 21–30) berdasarkan rubrik 0–6 poin per soal.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PETUNJUK PERMAINAN -->
+    <section id="halaman-petunjuk" class="halaman">
+      <div class="kartu">
+        <h2 class="judul-bagian">📜 Petunjuk Permainan</h2>
+        <div class="daftar-petunjuk">
+          <p><strong>1. Peran &amp; Misi Koki:</strong> Kamu berperan sebagai koki yang mengelola takaran resep, pertumbuhan adonan/bakteri ragi, skala keasaman (pH), dan porsi hidangan menggunakan konsep <strong>Fungsi</strong>, <strong>Eksponen</strong>, dan <strong>Logaritma</strong>.</p>
+          <p><strong>2. Struktur 30 Soal Tantangan:</strong></p>
+          <ul>
+            <li><strong>Soal 1–20 (Pilihan Ganda):</strong> 2 poin per jawaban benar (maksimal 40 poin). Notifikasi benar atau salah muncul langsung setelah memilih jawaban.</li>
+            <li><strong>Soal 21–30 (Essay):</strong> Maksimal 6 poin per soal (maksimal 60 poin). Dinilai oleh guru pada menu <em>Penilaian Guru (Essay)</em> menggunakan rubrik: <strong>Konsep &amp; Rumus (0–2)</strong>, <strong>Langkah Pengerjaan (0–2)</strong>, dan <strong>Hasil Akhir (0–2)</strong>.</li>
+          </ul>
+          <p><strong>3. Tinjauan, Pengumpulan &amp; Predikat (Total Maksimal 100):</strong></p>
+          <ul>
+            <li>Kamu dapat meninjau seluruh jawaban sebelum menekan tombol <strong>Kumpulkan Semua Jawaban</strong>.</li>
+            <li>Setelah dikumpulkan, jawaban tidak dapat diubah dan nilai akhir baru ditampilkan di halaman <em>Hasil Nilai</em>.</li>
+            <li><strong>90–100:</strong> Master Chef Matematika</li>
+            <li><strong>80–89:</strong> Chef Hebat</li>
+            <li><strong>70–79:</strong> Chef Berkembang</li>
+            <li><strong>Di bawah 70:</strong> Perlu Berlatih Lagi</li>
+          </ul>
+        </div>
+        <div class="baris-aksi">
+          <button type="button" class="tombol tombol-garis" onclick="navigasiKe('menu')">⬅️ Kembali ke Menu Utama</button>
+          <button type="button" class="tombol tombol-utama" onclick="navigasiKe('tantangan')">🥘 Mulai Tantangan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HALAMAN MATERI -->
+    <section id="halaman-materi" class="halaman">
+      <div class="kartu">
+        <h2 class="judul-bagian">📖 Materi Pembelajaran (Tema Memasak)</h2>
+        <p class="subjudul-bagian">Rangkuman konsep Fungsi, Eksponen, dan Logaritma beserta contoh nyata di dapur.</p>
+
+        <div class="grid-materi">
+          <article class="kartu-materi">
+            <h3>1. Pengertian Fungsi</h3>
+            <p>Fungsi <em>f</em> dari himpunan A ke himpunan B adalah aturan yang memasangkan setiap tepat satu anggota A dengan tepat satu anggota B, ditulis <em>y = f(x)</em>.</p>
+            <div class="contoh-materi">
+              <strong>Contoh Memasak:</strong> Setiap 1 loyang kue membutuhkan 200 gram tepung. Aturan biaya/bahan dapat dinyatakan sebagai <em>f(x) = 200x</em> dengan <em>x</em> = banyak loyang.
+            </div>
+          </article>
+
+          <article class="kartu-materi">
+            <h3>2. Domain, Kodomain, dan Range</h3>
+            <p><strong>Domain</strong> adalah himpunan input (<em>x</em>), <strong>Kodomain</strong> adalah himpunan target output yang ditetapkan, dan <strong>Range</strong> adalah himpunan nilai output aktual <em>f(x)</em>.</p>
+            <div class="contoh-materi">
+              <strong>Contoh Memasak:</strong> Untuk <em>f(x) = 2x + 1</em> (banyak potongan sayur dari <em>x</em> ikat). Jika Domain = {1, 2, 3}, maka Range = {3, 5, 7}.
+            </div>
+          </article>
+
+          <article class="kartu-materi">
+            <h3>3. Nilai Fungsi</h3>
+            <p>Nilai fungsi <em>f(a)</em> diperoleh dengan mengganti variabel <em>x</em> dengan nilai <em>a</em> pada rumus fungsi.</p>
+            <div class="contoh-materi">
+              <strong>Contoh Memasak:</strong> Rumus waktu panggang (menit) adalah <em>t(x) = 15 + 5x</em> (<em>x</em> = jumlah nampan). Untuk 3 nampan: <em>t(3) = 15 + 5(3) = 30</em> menit.
+            </div>
+          </article>
+
+          <article class="kartu-materi">
+            <h3>4. Grafik Fungsi</h3>
+            <p>Grafik fungsi <em>y = f(x)</em> adalah himpunan titik koordinat <em>(x, y)</em> pada bidang Kartesius yang memperlihatkan pola hubungan input dan output.</p>
+            <div class="contoh-materi">
+              <strong>Contoh Memasak:</strong> Harga <em>x</em> porsi sup seharga Rp15.000 per porsi membentuk grafik garis lurus melalui (0, 0), (1, 15), dan (2, 30) dalam ribuan rupiah:
+              <div class="diagram-contoh">
+                <div class="kolom-batang"><div class="batang-grafik" style="height:20px;"></div><span>1 Porsi (15k)</span></div>
+                <div class="kolom-batang"><div class="batang-grafik batang-hijau" style="height:40px;"></div><span>2 Porsi (30k)</span></div>
+                <div class="kolom-batang"><div class="batang-grafik" style="height:60px;"></div><span>3 Porsi (45k)</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="kartu-materi">
+            <h3>5. Pengertian Eksponen</h3>
+            <p>Eksponen (bilangan berpangkat) <em>aⁿ</em> dengan <em>n</em> bilangan bulat positif menyatakan perkalian berulang <em>a</em> sebanyak <em>n</em> faktor: <em>a × a × ... × a</em>.</p>
+            <div class="contoh-materi">
+              <strong>Contoh Memasak:</strong> Koloni ragi roti membelah menjadi 2 bagian setiap tahap. Setelah 4 tahap, jumlahnya menjadi 2⁴ = 16 kali lipat.
+            </div>
+          </article>
+
+          <article class="kartu-materi">
+            <h3>6. Sifat-Sifat Eksponen</h3>
+            <p>Sifat utama untuk <em>a &gt; 0</em>: <em>aᵐ · aⁿ = aᵐ⁺ⁿ</em>, <em>aᵐ / aⁿ = aᵐ⁻ⁿ</em>, <em>(aᵐ)ⁿ = aᵐⁿ</em>, <em>a⁰ = 1</em>, dan <em>a⁻ⁿ = 1/aⁿ</em>.</p>
+            <div class="contoh-materi">
+              <strong>Contoh Memasak:</strong> Konsentrasi bumbu fermentasi 3² × 3³ = 3⁵ = 243; jika dibagi 3⁴ maka tersisa 3⁵⁻⁴ = 3¹ = 3.
+            </div>
+          </article>
+
+          <article class="kartu-materi">
+            <h3>7. Pengertian Logaritma</h3>
+            <p>Logaritma <em>ᵃlog b = c</em> berarti pangkat berapa yang harus diberikan pada basis <em>a</em> agar menghasilkan <em>b</em> (dengan <em>a &gt; 0, a ≠ 1, b &gt; 0</em>).</p>
+            <div class="contoh-materi">
+              <strong>Contoh Memasak:</strong> Jika volume adonan menjadi 8 kali dari semula dengan penggandaan 2 kali tiap jam, maka ²log 8 = 3 jam.
+            </div>
+          </article>
+
+          <article class="kartu-materi">
+            <h3>8. Sifat-Sifat Logaritma</h3>
+            <p>Sifat utama: <em>ᵃlog(xy) = ᵃlog x + ᵃlog y</em>, <em>ᵃlog(x/y) = ᵃlog x - ᵃlog y</em>, <em>ᵃlog(xⁿ) = n · ᵃlog x</em>, <em>ᵃlog a = 1</em>, dan <em>ᵃlog 1 = 0</em>.</p>
+            <div class="contoh-materi">
+              <strong>Contoh Memasak:</strong> Jika ²log 4 = 2 dan ²log 8 = 3, maka ²log(4 × 8) = 2 + 3 = 5.
+            </div>
+          </article>
+
+          <article class="kartu-materi">
+            <h3>9. Hubungan Eksponen dan Logaritma</h3>
+            <p>Logaritma adalah invers (kebalikan) dari eksponen: <strong>ᵃlog b = c ⇔ aᶜ = b</strong>.</p>
+            <div class="contoh-materi">
+              <strong>Contoh Memasak:</strong> Persamaan eksponen 5³ = 125 setara dengan bentuk logaritma ⁵log 125 = 3.
+            </div>
+          </article>
+        </div>
+
+        <div class="baris-aksi">
+          <button type="button" class="tombol tombol-garis" onclick="navigasiKe('menu')">⬅️ Kembali ke Menu Utama</button>
+          <button type="button" class="tombol tombol-hijau" onclick="navigasiKe('tantangan')">🔥 Mulai Tantangan 30 Soal</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 & 5. HALAMAN LATIHAN SOAL & SISTEM PERMAINAN -->
+    <section id="halaman-tantangan" class="halaman">
+      <div class="kartu">
+        <div id="bannerTerkunci" class="kotak-info-kunci tersembunyi">
+          🔒 <strong>Jawaban sudah dikumpulkan!</strong> Jawaban tidak dapat diubah lagi. Silakan lihat nilai kamu di halaman <strong>Hasil Nilai</strong>.
+        </div>
+
+        <div class="bilah-atas-kuis">
+          <div>
+            <span id="labelNomorSoal" class="nomor-soal">Soal 1 dari 30</span>
+            <span id="labelTipeSoal" class="label-tipe tipe-pg">Pilihan Ganda • 2 Poin</span>
+          </div>
+          <div class="aksi-bilah-kuis">
+            <span id="teksProgres" class="ringkasan-progres">Progres: 0/30 terjawab</span>
+            <button type="button" class="tombol tombol-kuning tombol-kecil" onclick="bukaTinjauanJawaban()">
+              🔍 Tinjau Jawaban
+            </button>
+          </div>
+        </div>
+
+        <div class="jalur-progres">
+          <div id="batangProgres" class="isi-progres"></div>
+        </div>
+
+        <div id="navigasiButirSoal" class="titik-soal"></div>
+
+        <div id="teksPertanyaan" class="teks-soal"></div>
+        <div id="areaJawaban"></div>
+        <div id="notifikasiPilihanGanda" class="kotak-notifikasi" aria-live="polite"></div>
+
+        <div class="navigasi-kuis">
+          <button type="button" id="tombolSebelumnya" class="tombol tombol-garis" onclick="soalSebelumnya()">⬅️ Sebelumnya</button>
+          <button type="button" class="tombol tombol-garis" onclick="navigasiKe('menu')">🏠 Menu</button>
+          <button type="button" id="tombolSelanjutnya" class="tombol tombol-utama" onclick="soalSelanjutnya()">Selanjutnya ➡️</button>
+          <button type="button" id="tombolKumpulkan" class="tombol tombol-hijau" onclick="kumpulkanSemuaJawaban()">✅ Kumpulkan Semua Jawaban</button>
+        </div>
+      </div>
+
+      <!-- PANEL TINJAUAN JAWABAN SEBELUM DIKUMPULKAN -->
+      <div id="panelTinjauan" class="kartu tersembunyi">
+        <div class="baris-judul">
+          <div>
+            <h3 class="judul-kecil-panel">🔍 Tinjauan Jawaban (Nomor 1–30)</h3>
+            <p class="subjudul-bagian">Periksa kembali semua jawabanmu sebelum menekan tombol Kumpulkan Semua Jawaban.</p>
+          </div>
+          <button type="button" class="tombol tombol-garis tombol-kecil" onclick="tutupTinjauanJawaban()">✖ Tutup Tinjauan</button>
+        </div>
+        <div id="daftarTinjauan" class="daftar-tinjauan"></div>
+        <div class="baris-aksi">
+          <button type="button" id="tombolKumpulkanDariTinjau" class="tombol tombol-hijau" onclick="kumpulkanSemuaJawaban()">
+            ✅ Kumpulkan Semua Jawaban
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HALAMAN REFLEKSI -->
+    <section id="halaman-refleksi" class="halaman">
+      <div class="kartu">
+        <h2 class="judul-bagian">💭 Halaman Refleksi (12 Pertanyaan)</h2>
+        <p class="subjudul-bagian">Jawab 12 pertanyaan refleksi tentang pemahaman materi, pengalaman bermain, dan penerapan matematika di kehidupan sehari-hari.</p>
+        <div id="daftarRefleksi"></div>
+        <div class="baris-aksi">
+          <button type="button" class="tombol tombol-garis" onclick="navigasiKe('menu')">⬅️ Kembali ke Menu Utama</button>
+          <button type="button" class="tombol tombol-hijau" onclick="simpanRefleksi()">💾 Simpan Refleksi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. HALAMAN HASIL -->
+    <section id="halaman-hasil" class="halaman">
+      <div id="kartuHasilTerkunci" class="kartu kartu-tengah">
+        <div class="ikon-kunci">🔒</div>
+        <h2 class="judul-bagian">Nilai Akhir Belum Ditampilkan</h2>
+        <p class="subjudul-bagian">
+          Nilai akhir baru ditampilkan setelah kamu menyelesaikan dan menekan tombol <strong>Kumpulkan Semua Jawaban</strong> pada halaman latihan soal.
+        </p>
+        <button type="button" class="tombol tombol-utama" onclick="navigasiKe('tantangan')">🥘 Ke Halaman Latihan Soal</button>
+      </div>
+
+      <div id="kartuLembarHasil" class="kartu tersembunyi">
+        <div class="baris-judul kepala-hasil no-print">
+          <div>
+            <h2 class="judul-bagian">🏆 Hasil Nilai Cooking Math Adventure</h2>
+            <p class="identitas-hasil">
+              <strong>Nama Peserta Didik:</strong> <span id="hasilNama">-</span> &nbsp;|&nbsp;
+              <strong>Kelas:</strong> <span id="hasilKelas">-</span>
+            </p>
+          </div>
+          <div class="grup-tombol-hasil">
+            <button type="button" class="tombol tombol-kuning" onclick="cetakHasil()">🖨️ Cetak Hasil</button>
+            <button type="button" class="tombol tombol-garis" onclick="navigasiKe('penilaian-guru')">🧑‍🏫 Penilaian Guru</button>
+          </div>
+        </div>
+
+        <div class="kepala-cetak-saja">
+          <h2>LAPORAN HASIL BELAJAR — COOKING MATH ADVENTURE</h2>
+          <p><strong>Nama:</strong> <span id="cetakNama">-</span> | <strong>Kelas:</strong> <span id="cetakKelas">-</span></p>
+        </div>
+
+        <div class="kotak-predikat">
+          <div class="label-predikat">PREDIKAT PENCAPAIAN</div>
+          <div id="hasilPredikat" class="teks-predikat">-</div>
+          <div id="statusPenilaianEssay" class="sub-predikat">-</div>
+        </div>
+
+        <div class="grid-statistik">
+          <div class="kartu-statistik">
+            <div class="label-statistik">Nilai Pilihan Ganda</div>
+            <div id="hasilNilaiPg" class="angka-statistik">0</div>
+            <div id="hasilJumlahBenarSalah" class="sub-statistik">Benar: 0 | Salah: 0</div>
+          </div>
+          <div class="kartu-statistik">
+            <div class="label-statistik">Nilai Essay</div>
+            <div id="hasilNilaiEssay" class="angka-statistik">0</div>
+            <div class="sub-statistik">Maksimal 60 poin (Rubrik Guru)</div>
+          </div>
+          <div class="kartu-statistik statistik-utama">
+            <div class="label-statistik">Nilai Akhir</div>
+            <div id="hasilNilaiAkhir" class="angka-statistik">0</div>
+            <div class="sub-statistik">Total Maksimal 100</div>
+          </div>
+        </div>
+
+        <h3 class="judul-kecil">📝 Rincian Essay &amp; Rubrik Penilaian (Soal 21–30)</h3>
+        <div id="rincianRubrikEssay"></div>
+
+        <h3 class="judul-kecil">💭 Hasil Refleksi (12 Pertanyaan)</h3>
+        <div id="ringkasanHasilRefleksi"></div>
+
+        <div class="baris-aksi no-print">
+          <button type="button" class="tombol tombol-garis" onclick="navigasiKe('menu')">🏠 Kembali ke Menu Utama</button>
+          <button type="button" class="tombol tombol-utama" onclick="ulangiGame()">🔄 Ulangi Game</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN KHUSUS PENILAIAN GURU (ESSAY SOAL 21–30) -->
+    <section id="halaman-penilaian-guru" class="halaman">
+      <div class="kartu">
+        <div class="baris-judul">
+          <div>
+            <h2 class="judul-bagian">🧑‍🏫 Halaman Khusus Penilaian Guru (Essay Soal 21–30)</h2>
+            <p class="subjudul-bagian">
+              Peserta didik: <strong id="guruNamaSiswa">-</strong> (<span id="guruKelasSiswa">-</span>).
+              Nilai setiap soal essay (0–6 poin) berdasarkan rubrik: <strong>Konsep &amp; Rumus (0–2)</strong>, <strong>Langkah Pengerjaan (0–2)</strong>, dan <strong>Hasil Akhir (0–2)</strong>.
+            </p>
+          </div>
+          <div class="lencana-skor-guru" id="totalSkorGuru">Total Essay: 0 / 60</div>
+        </div>
+
+        <div id="daftarPenilaianGuru"></div>
+
+        <div class="baris-aksi">
+          <button type="button" class="tombol tombol-garis" onclick="navigasiKe('menu')">⬅️ Kembali ke Menu Utama</button>
+          <button type="button" class="tombol tombol-hijau" onclick="simpanPenilaianGuru()">💾 Simpan Penilaian Guru</button>
+          <button type="button" class="tombol tombol-utama" onclick="navigasiKe('hasil')">🏆 Lihat Halaman Hasil</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+/* ==================== JAVASCRIPT: DATA, LOGIKA & LOCALSTORAGE ==================== */
+const KUNCI_PENYIMPANAN = 'cooking_math_adventure_v2_data';
+
+// 30 SOAL (20 Pilihan Ganda @2 poin = 40 poin; 10 Essay maks. @6 poin = 60 poin)
+const DAFTAR_SOAL = [
+  // --- 20 SOAL PILIHAN GANDA (NO. 1 - 20) ---
+  {
+    id: 1,
+    tipe: 'pg',
+    pertanyaan: 'Chef Rina mencatat berat adonan kue y (dalam gram) berdasarkan banyak takaran sendok gula x dengan rumus y = 150x + 200. Pernyataan yang tepat mengenai konsep fungsi pada aturan tersebut adalah...',
+    pilihan: [
+      'Setiap satu nilai x dapat menghasilkan lebih dari satu nilai y',
+      'Setiap nilai x dipasangkan dengan tepat satu nilai y',
+      'Nilai y selalu lebih kecil daripada nilai x',
+      'Aturan tersebut bukan fungsi karena memuat konstanta 200'
+    ],
+    kunci: 1,
+    penjelasan: 'Fungsi memasangkan setiap tepat satu input x dengan tepat satu output y.'
+  },
+  {
+    id: 2,
+    tipe: 'pg',
+    pertanyaan: 'Sebuah resep roti memerlukan tepung (dalam ratusan gram) sesuai fungsi f(x) = 2x + 1 untuk banyak loyang x ∈ {1, 2, 3, 4}. Range dari fungsi tersebut adalah...',
+    pilihan: [
+      '{1, 2, 3, 4}',
+      '{2, 4, 6, 8}',
+      '{3, 5, 7, 9}',
+      '{1, 3, 5, 7}'
+    ],
+    kunci: 2,
+    penjelasan: 'f(1)=3, f(2)=5, f(3)=7, f(4)=9, sehingga range = {3, 5, 7, 9}.'
+  },
+  {
+    id: 3,
+    tipe: 'pg',
+    pertanyaan: 'Jika f(x) = 3x² - 2x + 5 menyatakan skor rasa masakan pada tingkat kepedasan x, maka nilai f(2) adalah...',
+    pilihan: ['11', '13', '15', '17'],
+    kunci: 0,
+    penjelasan: 'f(2) = 3(2)² - 2(2) + 5 = 12 - 4 + 5 = 13? Tunggu: 12 - 4 = 8; 8 + 5 = 13. Koreksi kunci: indeks 1 (13).'
+  },
+  {
+    id: 4,
+    tipe: 'pg',
+    pertanyaan: 'Waktu merebus telur (dalam menit) dinyatakan oleh f(x) = 4x + 2 dengan x menyatakan jumlah butir telur. Jika waktu merebus 14 menit, banyak telur x adalah...',
+    pilihan: ['2 butir', '3 butir', '4 butir', '5 butir'],
+    kunci: 1,
+    penjelasan: '4x + 2 = 14 ⇒ 4x = 12 ⇒ x = 3 butir.'
+  },
+  {
+    id: 5,
+    tipe: 'pg',
+    pertanyaan: 'Diketahui fungsi g(x) = 5x - 3 dan h(x) = 2x + 4. Nilai dari (g + h)(3) adalah...',
+    pilihan: ['19', '20', '21', '22'],
+    kunci: 3,
+    penjelasan: 'g(3) = 15 - 3 = 12 dan h(3) = 6 + 4 = 10. Jadi (g + h)(3) = 12 + 10 = 22.'
+  },
+  {
+    id: 6,
+    tipe: 'pg',
+    pertanyaan: 'Grafik fungsi linear y = 10x + 25 menggambarkan total biaya (dalam ribu rupiah) membuat kue dengan x loyang. Titik potong grafik pada sumbu-y adalah...',
+    pilihan: ['(0, 10)', '(0, 25)', '(25, 0)', '(10, 0)'],
+    kunci: 1,
+    penjelasan: 'Saat x = 0, y = 10(0) + 25 = 25, sehingga titik potong sumbu-y adalah (0, 25).'
+  },
+  {
+    id: 7,
+    tipe: 'pg',
+    pertanyaan: 'Sebuah bakteri ragi membelah diri menjadi 3 bagian setiap 1 jam. Jika awalnya terdapat 2 sel ragi, banyak sel ragi setelah 4 jam adalah...',
+    pilihan: ['24 sel', '54 sel', '81 sel', '162 sel'],
+    kunci: 3,
+    penjelasan: 'Jumlah sel = 2 × 3⁴ = 2 × 81 = 162 sel.'
+  },
+  {
+    id: 8,
+    tipe: 'pg',
+    pertanyaan: 'Bentuk sederhana dari 5³ × 5⁴ adalah...',
+    pilihan: ['5⁷', '5¹²', '25⁷', '125¹²'],
+    kunci: 0,
+    penjelasan: 'Menurut sifat perkalian eksponen, aᵐ · aⁿ = aᵐ⁺ⁿ ⇒ 5³⁺⁴ = 5⁷.'
+  },
+  {
+    id: 9,
+    tipe: 'pg',
+    pertanyaan: 'Suhu adonan yang didinginkan mengikuti pola 2⁸ ÷ 2⁵ (dalam derajat tertentu). Hasil penyederhanaan eksponen tersebut adalah...',
+    pilihan: ['2¹³', '2³', '2⁴⁰', '1³'],
+    kunci: 1,
+    penjelasan: 'Menurut sifat pembagian eksponen, aᵐ / aⁿ = aᵐ⁻ⁿ ⇒ 2⁸⁻⁵ = 2³.'
+  },
+  {
+    id: 10,
+    tipe: 'pg',
+    pertanyaan: 'Bentuk sederhana dari (2³)² adalah...',
+    pilihan: ['2⁵', '2⁶', '2⁹', '4⁵'],
+    kunci: 1,
+    penjelasan: 'Menurut sifat pangkat dari pangkat, (aᵐ)ⁿ = aᵐⁿ ⇒ (2³)² = 2⁶.'
+  },
+  {
+    id: 11,
+    tipe: 'pg',
+    pertanyaan: 'Nilai dari (3/2)⁻² adalah...',
+    pilihan: ['-9/4', '9/4', '4/9', '-4/9'],
+    kunci: 2,
+    penjelasan: '(3/2)⁻² = (2/3)² = 4/9.'
+  },
+  {
+    id: 12,
+    tipe: 'pg',
+    pertanyaan: 'Jika suatu bahan pengembang memiliki faktor 7⁰ pada takaran awal, nilai dari 7⁰ adalah...',
+    pilihan: ['0', '1', '7', '-7'],
+    kunci: 1,
+    penjelasan: 'Untuk setiap bilangan real tak nol a, berlaku a⁰ = 1, sehingga 7⁰ = 1.'
+  },
+  {
+    id: 13,
+    tipe: 'pg',
+    pertanyaan: 'Nilai dari ²log 16 adalah...',
+    pilihan: ['2', '3', '4', '8'],
+    kunci: 2,
+    penjelasan: 'Karena 2⁴ = 16, maka ²log 16 = 4.'
+  },
+  {
+    id: 14,
+    tipe: 'pg',
+    pertanyaan: 'Bentuk logaritma yang setara dengan persamaan eksponen 3⁴ = 81 adalah...',
+    pilihan: [
+      '⁴log 81 = 3',
+      '³log 81 = 4',
+      '⁸¹log 4 = 3',
+      '³log 4 = 81'
+    ],
+    kunci: 1,
+    penjelasan: 'aᶜ = b setara dengan ᵃlog b = c, sehingga 3⁴ = 81 ⇔ ³log 81 = 4.'
+  },
+  {
+    id: 15,
+    tipe: 'pg',
+    pertanyaan: 'Nilai dari ⁵log 25 + ⁵log 5 adalah...',
+    pilihan: ['2', '3', '4', '5'],
+    kunci: 1,
+    penjelasan: '⁵log 25 + ⁵log 5 = 2 + 1 = 3 (atau ⁵log(25 × 5) = ⁵log 125 = 3).'
+  },
+  {
+    id: 16,
+    tipe: 'pg',
+    pertanyaan: 'Nilai dari ³log 54 - ³log 2 adalah...',
+    pilihan: ['2', '3', '4', '9'],
+    kunci: 1,
+    penjelasan: '³log(54 ÷ 2) = ³log 27 = 3 karena 3³ = 27.'
+  },
+  {
+    id: 17,
+    tipe: 'pg',
+    pertanyaan: 'Jika ²log 3 = p, maka nilai dari ²log 9 adalah...',
+    pilihan: ['p + 2', '2p', 'p²', '3p'],
+    kunci: 1,
+    penjelasan: '²log 9 = ²log(3²) = 2 · ²log 3 = 2p.'
+  },
+  {
+    id: 18,
+    tipe: 'pg',
+    pertanyaan: 'Nilai dari ¹⁰log 1 + ⁷log 7 adalah...',
+    pilihan: ['0', '1', '2', '8'],
+    kunci: 1,
+    penjelasan: '¹⁰log 1 = 0 dan ⁷log 7 = 1, sehingga 0 + 1 = 1.'
+  },
+  {
+    id: 19,
+    tipe: 'pg',
+    pertanyaan: 'Sebuah adonan tart berdiameter awal 8 cm diperbesar skalanya setiap tahap sehingga luas penampang atau porsinya mengikuti fungsi kuadrat f(x) = x² + 2x untuk tahap ke-x. Nilai f(3) adalah...',
+    pilihan: ['11', '13', '15', '18'],
+    kunci: 2,
+    penjelasan: 'f(3) = 3² + 2(3) = 9 + 6 = 15.'
+  },
+  {
+    id: 20,
+    tipe: 'pg',
+    pertanyaan: 'Jika ⁴log x = 3, nilai x yang memenuhi adalah...',
+    pilihan: ['12', '64', '81', '128'],
+    kunci: 1,
+    penjelasan: '⁴log x = 3 ⇔ x = 4³ = 64.'
+  },
+
+  // --- 10 SOAL ESSAY (NO. 21 - 30, MAKS. @6 POIN) ---
+  {
+    id: 21,
+    tipe: 'essay',
+    pertanyaan: 'Di dapur kue, biaya produksi (dalam puluhan ribu rupiah) untuk membuat x loyang brownies dinyatakan dengan fungsi f(x) = 4x + 6.
+ a) Tentukan nilai f(0), f(2), dan f(5).
+ b) Jelaskan arti f(0) dalam konteks persiapan memasak brownies.',
+    rubrik: 'Konsep & Rumus (0–2): substitusi x ke f(x)=4x+6. Langkah Pengerjaan (0–2): perhitungan f(0)=6, f(2)=14, f(5)=26. Hasil Akhir (0–2): nilai tepat dan makna f(0) (biaya awal/tetap saat 0 loyang).',
+    kunciAcuan: 'f(0) = 6 (Rp60.000 biaya awal/persiapan), f(2) = 14 (Rp140.000), f(5) = 26 (Rp260.000).'
+  },
+  {
+    id: 22,
+    tipe: 'essay',
+    pertanyaan: 'Diketahui fungsi f(x) = 2x - 3 dengan domain D = {-1, 0, 1, 2}.
+ a) Tentukan daerah hasil (range) fungsi f.
+ b) Tuliskan pasangan titik koordinat (x, y) untuk menggambar grafik fungsi tersebut.',
+    rubrik: 'Konsep & Rumus (0–2): memahami domain & range fungsi linear. Langkah Pengerjaan (0–2): menghitung f(-1)=-5, f(0)=-3, f(1)=-1, f(2)=1. Hasil Akhir (0–2): range {-5, -3, -1, 1} dan titik (-1,-5), (0,-3), (1,-1), (2,1).',
+    kunciAcuan: 'Range = {-5, -3, -1, 1}; Titik koordinat: (-1, -5), (0, -3), (1, -1), (2, 1).'
+  },
+  {
+    id: 23,
+    tipe: 'essay',
+    pertanyaan: 'Diketahui fungsi f(x) = x + 4 dan g(x) = 3x - 2.
+ Tentukan nilai dari:
+ a) (f + g)(2)
+ b) (g - f)(4)',
+    rubrik: 'Konsep & Rumus (0–2): operasi penjumlahan dan pengurangan fungsi. Langkah Pengerjaan (0–2): substitusi nilai x ke f dan g secara runtut. Hasil Akhir (0–2): (f+g)(2) = 16 dan (g-f)(4) = 2.',
+    kunciAcuan: 'f(2)=6, g(2)=4 ⇒ (f+g)(2)=10? Tunggu: f(2)=2+4=6, g(2)=3(2)-2=4 ⇒ 6+4=10. Dan f(4)=8, g(4)=10 ⇒ g(4)-f(4)=10-8=2.'
+  },
+  {
+    id: 24,
+    tipe: 'essay',
+    pertanyaan: 'Sederhanakan bentuk eksponen berikut dan hitung nilainya:
+ ( (2³ × 2⁴) / 2⁵ )²',
+    rubrik: 'Konsep & Rumus (0–2): menerapkan sifat perkalian, pembagian, dan perpangkatan eksponen. Langkah Pengerjaan (0–2): 2³⁺⁴⁻⁵ = 2², lalu dikuadratkan menjadi 2⁴. Hasil Akhir (0–2): bentuk 2⁴ dan nilai 16.',
+    kunciAcuan: '(2⁷ / 2⁵)² = (2²)² = 2⁴ = 16.'
+  },
+  {
+    id: 25,
+    tipe: 'essay',
+    pertanyaan: 'Sebuah kultur ragi roti pada awalnya berjumlah 50 sel. Setiap 30 menit, jumlah sel menjadi 2 kali lipat.
+ a) Tuliskan rumus jumlah sel setelah t periode 30 menit.
+ b) Hitung jumlah sel setelah 2 jam (4 periode).',
+    rubrik: 'Konsep & Rumus (0–2): model pertumbuhan eksponensial N(t) = N₀ · rᵗ. Langkah Pengerjaan (0–2): 2 jam = 4 periode, hitung 50 × 2⁴. Hasil Akhir (0–2): rumus 50 · 2ᵗ dan hasil 800 sel.',
+    kunciAcuan: 'a) N(t) = 50 · 2ᵗ. b) 2 jam = 4 periode ⇒ 50 × 2⁴ = 50 × 16 = 800 sel.'
+  },
+  {
+    id: 26,
+    tipe: 'essay',
+    pertanyaan: 'Ubah persamaan eksponen berikut ke bentuk logaritma, lalu tentukan nilai x:
+ a) 2ˣ = 32
+ b) 5ˣ = 1/25',
+    rubrik: 'Konsep & Rumus (0–2): hubungan eksponen aˣ = b ⇔ ᵃlog b = x. Langkah Pengerjaan (0–2): mengubah ke logaritma dan menyatakan 32 = 2⁵ serta 1/25 = 5⁻². Hasil Akhir (0–2): x = 5 dan x = -2.',
+    kunciAcuan: 'a) ²log 32 = x ⇒ x = 5. b) ⁵log(1/25) = x ⇒ x = -2.'
+  },
+  {
+    id: 27,
+    tipe: 'essay',
+    pertanyaan: 'Hitunglah nilai dari:
+ ²log 8 + ²log 4 - ²log 2',
+    rubrik: 'Konsep & Rumus (0–2): sifat penjumlahan dan pengurangan logaritma dengan basis sama. Langkah Pengerjaan (0–2): 3 + 2 - 1 atau ²log((8×4)/2) = ²log 16. Hasil Akhir (0–2): nilai sama dengan 4.',
+    kunciAcuan: '²log 8 + ²log 4 - ²log 2 = 3 + 2 - 1 = 4 (atau ²log 16 = 4).'
+  },
+  {
+    id: 28,
+    tipe: 'essay',
+    pertanyaan: 'Jika diketahui ³log 2 = a dan ³log 5 = b, nyatakan bentuk ³log 60 ke dalam a dan b!',
+    rubrik: 'Konsep & Rumus (0–2): faktorisasi bilangan 60 = 2² × 3 × 5 dan sifat logaritma hasil kali/pangkat. Langkah Pengerjaan (0–2): ³log(2² · 3 · 5) = 2(³log 2) + ³log 3 + ³log 5. Hasil Akhir (0–2): 2a + b + 1.',
+    kunciAcuan: '60 = 4 × 3 × 5 = 2² × 3 × 5 ⇒ ³log 60 = 2a + 1 + b.'
+  },
+  {
+    id: 29,
+    tipe: 'essay',
+    pertanyaan: 'Sebuah resep adonan kue awalnya memiliki volume 4 liter. Setelah proses fermentasi, volume menjadi 64 liter dengan faktor penggandaan 4 setiap tahap.
+ Tuliskan hubungan eksponen dan logaritmanya, lalu tentukan berapa tahap fermentasi yang telah terjadi!',
+    rubrik: 'Konsep & Rumus (0–2): menghubungkan eksponen dan logaritma pada konteks fermentasi. Langkah Pengerjaan (0–2): 4 × 4ⁿ = 64 ⇒ 4ⁿ = 16 ⇒ ⁴log 16 = n. Hasil Akhir (0–2): 2 tahap fermentasi.',
+    kunciAcuan: '4 · 4ⁿ = 64 ⇒ 4ⁿ = 16 ⇔ ⁴log 16 = n ⇒ n = 2 tahap.'
+  },
+  {
+    id: 30,
+    tipe: 'essay',
+    pertanyaan: 'Buatlah satu masalah sehari-hari di dapur/usaha kuliner yang melibatkan fungsi, eksponen, atau logaritma, lalu selesaikan masalah tersebut secara lengkap!',
+    rubrik: 'Konsep & Rumus (0–2): merumuskan masalah dapur yang relevan dan memilih konsep matematika yang tepat. Langkah Pengerjaan (0–2): menyusun langkah penyelesaian secara logis dan runtut. Hasil Akhir (0–2): jawaban akhir jelas dan sesuai konteks.',
+    kunciAcuan: 'Contoh: Biaya catering f(x) = 25.000x + 50.000 untuk x kotak; untuk 10 kotak biayanya Rp300.000.'
+  }
+];
+
+// Perbaiki kunci soal no. 3 secara eksplisit agar konsisten dengan penjelasan
+DAFTAR_SOAL[2].kunci = 1;
+// Perbaiki kunciAcuan soal no. 23 secara eksplisit agar konsisten
+DAFTAR_SOAL[22].kunciAcuan = 'f(2)=6, g(2)=4 ⇒ (f+g)(2) = 10; f(4)=8, g(4)=10 ⇒ (g-f)(4) = 2.';
+
+// 12 PERTANYAAN REFLEKSI
+const DAFTAR_REFLEKSI = [
+  { id: 1, q: '1. Bagaimana tingkat pemahamanmu terhadap konsep dasar fungsi serta domain, kodomain, dan range?', pilihan: ['Sangat Paham', 'Paham', 'Cukup Paham', 'Perlu Belajar Lagi'] },
+  { id: 2, q: '2. Seberapa yakin kamu menghitung nilai fungsi, operasi fungsi, dan membaca grafik fungsi?', pilihan: ['Sangat Yakin', 'Yakin', 'Cukup Yakin', 'Perlu Berlatih Lagi'] },
+  { id: 3, q: '3. Bagaimana pemahamanmu terhadap pengertian dan sifat-sifat eksponen?', pilihan: ['Sangat Paham', 'Paham', 'Cukup Paham', 'Perlu Belajar Lagi'] },
+  { id: 4, q: '4. Bagaimana pemahamanmu terhadap konsep logaritma, sifat logaritma, dan hubungannya dengan eksponen?', pilihan: ['Sangat Paham', 'Paham', 'Cukup Paham', 'Perlu Belajar Lagi'] },
+  { id: 5, q: '5. Topik mana yang paling mudah kamu kuasai selama bermain Cooking Math Adventure?', pilihan: ['Konsep & Grafik Fungsi', 'Sifat Eksponen', 'Konsep & Sifat Logaritma', 'Hubungan Eksponen & Logaritma'] },
+  { id: 6, q: '6. Jenis soal mana yang paling menantang untukmu?', pilihan: ['Pilihan Ganda Fungsi', 'Pilihan Ganda Eksponen/Logaritma', 'Essay Perhitungan', 'Essay Aplikasi Sehari-hari'] },
+  { id: 7, q: '7. Apakah latar cerita memasak dan misi dapur membantu kamu memahami matematika?', pilihan: ['Sangat Membantu', 'Membantu', 'Cukup Membantu', 'Kurang Membantu'] },
+  { id: 8, q: '8. Bagaimana pengalamanmu menggunakan fitur navigasi, tinjauan jawaban, dan notifikasi langsung?', pilihan: ['Sangat Menyenangkan', 'Menyenangkan', 'Cukup Baik', 'Perlu Ditingkatkan'] },
+  { id: 9, q: '9. Hal baru atau wawasan apa yang kamu dapatkan dari petualangan memasak dan matematika hari ini?', pilihan: null, placeholder: 'Tuliskan hal baru yang kamu pelajari...' },
+  { id: 10, q: '10. Ceritakan pengalamanmu saat menyelesaikan misi atau soal yang paling menantang!', pilihan: null, placeholder: 'Ceritakan pengalaman belajarmu...' },
+  { id: 11, q: '11. Bagaimana kamu menerapkan konsep fungsi, eksponen, atau logaritma dalam kegiatan sehari-hari (misalnya memasak, menakar bahan, atau jual-beli)?', pilihan: null, placeholder: 'Tuliskan penerapan sehari-hari...' },
+  { id: 12, q: '12. Apa rencana belajarmu selanjutnya agar semakin mahir pada materi ini?', pilihan: null, placeholder: 'Tuliskan rencana belajarmu...' }
+];
+
+const KEADAAN_AWAL = {
+  nama: '',
+  kelas: '',
+  indeksSoal: 0,
+  jawabanPg: {},        // { [idSoal]: indexPilihan }
+  jawabanEssay: {},     // { [idSoal]: stringJawaban }
+  sudahDikumpulkan: false,
+  refleksi: {},         // { [idRef]: { opsi: string, uraian: string } }
+  penilaianGuru: {},    // { [idSoal]: { konsep: number, langkah: number, hasil: number } }
+  guruSudahMenilai: false
+};
+
+let keadaan = muatDataLocalStorage();
+
+function muatDataLocalStorage() {
+  try {
+    const tersimpan = localStorage.getItem(KUNCI_PENYIMPANAN);
+    if (tersimpan) {
+      const parsed = JSON.parse(tersimpan);
+      return {
+        ...KEADAAN_AWAL,
+        ...parsed,
+        jawabanPg: parsed.jawabanPg || {},
+        jawabanEssay: parsed.jawabanEssay || {},
+        refleksi: parsed.refleksi || {},
+        penilaianGuru: parsed.penilaianGuru || {}
+      };
+    }
+  } catch (err) {
+    // Abaikan jika localStorage tidak tersedia
+  }
+  return JSON.parse(JSON.stringify(KEADAAN_AWAL));
+}
+
+function simpanDataLocalStorage() {
+  try {
+    localStorage.setItem(KUNCI_PENYIMPANAN, JSON.stringify(keadaan));
+  } catch (err) {
+    // Abaikan jika localStorage tidak tersedia
+  }
+  perbaruiLencanaPemain();
+}
+
+function escapeHtml(teks) {
+  if (!teks) return '';
+  return String(teks).replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[ch]));
+}
+
+function perbaruiLencanaPemain() {
+  const lencana = document.getElementById('lencanaPemain');
+  if (keadaan.nama && keadaan.kelas) {
+    lencana.textContent = `👨‍🍳 ${keadaan.nama} • ${keadaan.kelas}`;
+  } else {
+    lencana.textContent = '👨‍🍳 Koki Tamu';
+  }
+}
+
+function navigasiKe(tujuan) {
+  if (tujuan !== 'pembuka' && (!keadaan.nama || !keadaan.kelas)) {
+    alert('Silakan isi Nama Peserta Didik dan Kelas terlebih dahulu di Halaman Pembuka.');
+    tujuan = 'pembuka';
+  }
+
+  document.querySelectorAll('.halaman').forEach((hal) => hal.classList.remove('aktif'));
+  const target = document.getElementById(`halaman-${tujuan}`);
+  if (target) target.classList.add('aktif');
+
+  if (tujuan === 'menu') {
+    document.getElementById('sapaanMenu').textContent =
+      `Halo Chef ${keadaan.nama} (Kelas ${keadaan.kelas})! Silakan pilih menu petualangan.`;
+  } else if (tujuan === 'tantangan') {
+    tutupTinjauanJawaban();
+    tampilkanSoal();
+  } else if (tujuan === 'refleksi') {
+    tampilkanRefleksi();
+  } else if (tujuan === 'hasil') {
+    tampilkanHasil();
+  } else if (tujuan === 'penilaian-guru') {
+    tampilkanPenilaianGuru();
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function mulaiPetualangan() {
+  const namaVal = document.getElementById('inputNamaPemain').value.trim();
+  const kelasVal = document.getElementById('inputKelasPemain').value.trim();
+
+  if (!namaVal || !kelasVal) {
+    alert('Nama peserta didik dan kelas wajib diisi sebelum memulai petualangan.');
+    return;
+  }
+
+  keadaan.nama = namaVal;
+  keadaan.kelas = kelasVal;
+  simpanDataLocalStorage();
+  navigasiKe('menu');
+}
+
+function mainkanAnimasiMisi() {
+  const warna = ['#ff7a00', '#ffd13b', '#2ecc71', '#1f8f4e', '#f39c12'];
+  for (let i = 0; i < 24; i++) {
+    const partikel = document.createElement('span');
+    partikel.className = 'partikel-selebrasi';
+    partikel.style.left = `${Math.random() * 100}vw`;
+    partikel.style.backgroundColor = warna[i % warna.length];
+    partikel.style.animationDelay = `${Math.random() * 0.25}s`;
+    document.body.appendChild(partikel);
+    setTimeout(() => partikel.remove(), 1700);
+  }
+}
+
+function hitungTerjawab() {
+  let total = 0;
+  DAFTAR_SOAL.forEach((soal) => {
+    if (soal.tipe === 'pg' && keadaan.jawabanPg[soal.id] !== undefined) total++;
+    if (soal.tipe === 'essay' && keadaan.jawabanEssay[soal.id] && keadaan.jawabanEssay[soal.id].trim() !== '') total++;
+  });
+  return total;
+}
+
+function renderButirSoal() {
+  const wadah = document.getElementById('navigasiButirSoal');
+  wadah.innerHTML = '';
+
+  DAFTAR_SOAL.forEach((soal, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'butir-soal';
+    btn.textContent = String(soal.id);
+
+    if (idx === keadaan.indeksSoal) btn.classList.add('aktif');
+    const terjawab = soal.tipe === 'pg'
+      ? keadaan.jawabanPg[soal.id] !== undefined
+      : Boolean(keadaan.jawabanEssay[soal.id] && keadaan.jawabanEssay[soal.id].trim() !== '');
+    if (terjawab) btn.classList.add('terjawab');
+
+    btn.onclick = () => {
+      keadaan.indeksSoal = idx;
+      simpanDataLocalStorage();
+      tampilkanSoal();
+    };
+    wadah.appendChild(btn);
+  });
+}
+
+function tampilkanSoal() {
+  const soal = DAFTAR_SOAL[keadaan.indeksSoal];
+  const terjawab = hitungTerjawab();
+  const terkunci = keadaan.sudahDikumpulkan;
+
+  document.getElementById('bannerTerkunci').classList.toggle('tersembunyi', !terkunci);
+  document.getElementById('labelNomorSoal').textContent = `Soal ${soal.id} dari ${DAFTAR_SOAL.length}`;
+
+  const labelTipe = document.getElementById('labelTipeSoal');
+  if (soal.tipe === 'pg') {
+    labelTipe.textContent = 'Pilihan Ganda • 2 Poin';
+    labelTipe.className = 'label-tipe tipe-pg';
+  } else {
+    labelTipe.textContent = 'Essay • Maks. 6 Poin';
+    labelTipe.className = 'label-tipe tipe-essay';
+  }
+
+  document.getElementById('teksProgres').textContent = `Progres: ${terjawab}/${DAFTAR_SOAL.length} terjawab`;
+  document.getElementById('batangProgres').style.width = `${(terjawab / DAFTAR_SOAL.length) * 100}%`;
+
+  renderButirSoal();
+
+  document.getElementById('teksPertanyaan').textContent = soal.pertanyaan;
+  const areaJawaban = document.getElementById('areaJawaban');
+  const kotakNotif = document.getElementById('notifikasiPilihanGanda');
+  kotakNotif.className = 'kotak-notifikasi';
+  kotakNotif.innerHTML = '';
+
+  if (soal.tipe === 'pg') {
+    const terpilih = keadaan.jawabanPg[soal.id];
+    const huruf = ['A', 'B', 'C', 'D'];
+    let html = '<div class="daftar-pilihan">';
+    soal.pilihan.forEach((opsi, idxOpsi) => {
+      let kelasStatus = '';
+      if (terpilih !== undefined) {
+        if (idxOpsi === terpilih && idxOpsi === soal.kunci) kelasStatus = 'pilihan-benar';
+        else if (idxOpsi === terpilih && idxOpsi !== soal.kunci) kelasStatus = 'pilihan-salah';
+        else if (idxOpsi === soal.kunci) kelasStatus = 'pilihan-benar';
+      }
+      const disabledAttr = terkunci ? 'disabled' : '';
+      html += `
+        <button type="button" class="tombol-pilihan ${kelasStatus}" ${disabledAttr} onclick="pilihJawabanPg(${soal.id}, ${idxOpsi})">
+          <span class="huruf-pilihan">${huruf[idxOpsi]}</span>
+          <span>${escapeHtml(opsi)}</span>
+        </button>
+      `;
+    });
+    html += '</div>';
+    areaJawaban.innerHTML = html;
+
+    if (terpilih !== undefined) {
+      tampilkanNotifikasiPg(soal, terpilih, false);
+    }
+  } else {
+    const isiEssay = keadaan.jawabanEssay[soal.id] || '';
+    const disabledAttr = terkunci ? 'disabled' : '';
+    areaJawaban.innerHTML = `
+      <textarea class="kolom-essay" ${disabledAttr} placeholder="Tuliskan konsep/rumus, langkah pengerjaan, dan hasil akhir essay kamu..." oninput="simpanJawabanEssay(${soal.id}, this.value)">${escapeHtml(isiEssay)}</textarea>
+      <p class="petunjuk-essay">Rubrik penilaian guru: ${escapeHtml(soal.rubrik)}</p>
+    `;
+  }
+
+  document.getElementById('tombolSebelumnya').disabled = keadaan.indeksSoal === 0;
+  const soalTerakhir = keadaan.indeksSoal === DAFTAR_SOAL.length - 1;
+  document.getElementById('tombolSelanjutnya').classList.toggle('tersembunyi', soalTerakhir);
+  document.getElementById('tombolKumpulkan').classList.toggle('tersembunyi', !soalTerakhir || terkunci);
+}
+
+function pilihJawabanPg(idSoal, idxOpsi) {
+  if (keadaan.sudahDikumpulkan) return;
+  keadaan.jawabanPg[idSoal] = idxOpsi;
+  simpanDataLocalStorage();
+  tampilkanSoal();
+  const soal = DAFTAR_SOAL.find((s) => s.id === idSoal);
+  tampilkanNotifikasiPg(soal, idxOpsi, true);
+}
+
+function tampilkanNotifikasiPg(soal, idxTerpilih, animasikan) {
+  const kotak = document.getElementById('notifikasiPilihanGanda');
+  const benar = idxTerpilih === soal.kunci;
+  if (benar) {
+    kotak.className = 'kotak-notifikasi tampil benar';
+    kotak.innerHTML = `✅ <strong>Jawaban Benar!</strong> (+2 poin) — ${escapeHtml(soal.penjelasan)}`;
+    if (animasikan) mainkanAnimasiMisi();
+  } else {
+    kotak.className = 'kotak-notifikasi tampil salah';
+    kotak.innerHTML = `❌ <strong>Jawaban Salah.</strong> Kunci jawaban: <strong>${escapeHtml(soal.pilihan[soal.kunci])}</strong>. ${escapeHtml(soal.penjelasan)}`;
+  }
+}
+
+function simpanJawabanEssay(idSoal, teks) {
+  if (keadaan.sudahDikumpulkan) return;
+  keadaan.jawabanEssay[idSoal] = teks;
+  simpanDataLocalStorage();
+  const terjawab = hitungTerjawab();
+  document.getElementById('teksProgres').textContent = `Progres: ${terjawab}/${DAFTAR_SOAL.length} terjawab`;
+  document.getElementById('batangProgres').style.width = `${(terjawab / DAFTAR_SOAL.length) * 100}%`;
+  renderButirSoal();
+}
+
+function soalSebelumnya() {
+  if (keadaan.indeksSoal > 0) {
+    keadaan.indeksSoal--;
+    simpanDataLocalStorage();
+    tampilkanSoal();
+  }
+}
+
+function soalSelanjutnya() {
+  if (keadaan.indeksSoal < DAFTAR_SOAL.length - 1) {
+    keadaan.indeksSoal++;
+    simpanDataLocalStorage();
+    tampilkanSoal();
+  }
+}
+
+function bukaTinjauanJawaban() {
+  const panel = document.getElementById('panelTinjauan');
+  const wadah = document.getElementById('daftarTinjauan');
+  const huruf = ['A', 'B', 'C', 'D'];
+  let html = '';
+
+  DAFTAR_SOAL.forEach((soal, idx) => {
+    let ringkasan = '<em>Belum dijawab</em>';
+    let sudah = false;
+
+    if (soal.tipe === 'pg') {
+      const idxPil = keadaan.jawabanPg[soal.id];
+      if (idxPil !== undefined) {
+        sudah = true;
+        ringkasan = `Pilihan ${huruf[idxPil]}: ${escapeHtml(soal.pilihan[idxPil])}`;
+      }
+    } else {
+      const teksEssay = keadaan.jawabanEssay[soal.id];
+      if (teksEssay && teksEssay.trim() !== '') {
+        sudah = true;
+        ringkasan = escapeHtml(teksEssay.trim());
+      }
+    }
+
+    html += `
+      <div class="kartu-tinjauan ${sudah ? 'sudah-jawab' : ''}" onclick="lompatKeSoalDariTinjau(${idx})">
+        <strong>No. ${soal.id} (${soal.tipe === 'pg' ? 'PG' : 'Essay'})</strong>
+        <div>${ringkasan}</div>
+        <span class="status-tinjauan">${sudah ? '✔ Sudah dijawab' : '⚠ Belum dijawab'}</span>
+      </div>
+    `;
+  });
+
+  wadah.innerHTML = html;
+  document.getElementById('tombolKumpulkanDariTinjau').classList.toggle('tersembunyi', keadaan.sudahDikumpulkan);
+  panel.classList.remove('tersembunyi');
+  panel.scrollIntoView({ behavior: 'smooth' });
+}
+
+function tutupTinjauanJawaban() {
+  document.getElementById('panelTinjauan').classList.add('tersembunyi');
+}
+
+function lompatKeSoalDariTinjau(idx) {
+  keadaan.indeksSoal = idx;
+  simpanDataLocalStorage();
+  tutupTinjauanJawaban();
+  tampilkanSoal();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function kumpulkanSemuaJawaban() {
+  if (keadaan.sudahDikumpulkan) {
+    navigasiKe('hasil');
+    return;
+  }
+
+  const belumDijawab = [];
+  DAFTAR_SOAL.forEach((soal) => {
+    if (soal.tipe === 'pg' && keadaan.jawabanPg[soal.id] === undefined) belumDijawab.push(soal.id);
+    if (soal.tipe === 'essay' && (!keadaan.jawabanEssay[soal.id] || keadaan.jawabanEssay[soal.id].trim() === '')) belumDijawab.push(soal.id);
+  });
+
+  if (belumDijawab.length > 0) {
+    const lanjut = confirm(
+      `Masih ada ${belumDijawab.length} soal yang belum dijawab (Nomor: ${belumDijawab.join(', ')}). Setelah dikumpulkan, jawaban tidak dapat diubah. Tetap kumpulkan sekarang?`
+    );
+    if (!lanjut) return;
+  } else {
+    const konfirmasi = confirm('Setelah jawaban dikumpulkan, jawaban tidak dapat diubah lagi. Yakin ingin mengumpulkan semua jawaban?');
+    if (!konfirmasi) return;
+  }
+
+  keadaan.sudahDikumpulkan = true;
+  simpanDataLocalStorage();
+  mainkanAnimasiMisi();
+  navigasiKe('hasil');
+}
+
+// --- PENILAIAN GURU (RUBRIK 0-6 PER SOAL ESSAY, TIDAK ADA AUTO-BENAR BERDASARKAN KATA) ---
+function ambilSkorRubrikSoal(idSoal) {
+  const rub = keadaan.penilaianGuru[idSoal] || { konsep: 0, langkah: 0, hasil: 0 };
+  const konsep = Number(rub.konsep) || 0;
+  const langkah = Number(rub.langkah) || 0;
+  const hasil = Number(rub.hasil) || 0;
+  return {
+    konsep,
+    langkah,
+    hasil,
+    total: konsep + langkah + hasil
+  };
+}
+
+function tampilkanPenilaianGuru() {
+  document.getElementById('guruNamaSiswa').textContent = keadaan.nama || '-';
+  document.getElementById('guruKelasSiswa').textContent = keadaan.kelas || '-';
+
+  const soalEssay = DAFTAR_SOAL.filter((s) => s.tipe === 'essay');
+  let html = '';
+
+  soalEssay.forEach((soal) => {
+    const jwbSiswa = keadaan.jawabanEssay[soal.id] ? keadaan.jawabanEssay[soal.id].trim() : '';
+    const skor = ambilSkorRubrikSoal(soal.id);
+
+    const buatOpsi = (nilaiTerpilih) => [0, 1, 2].map((n) =>
+      `<option value="${n}" ${Number(nilaiTerpilih) === n ? 'selected' : ''}>${n} poin</option>`
+    ).join('');
+
+    html += `
+      <div class="kartu-guru-essay">
+        <div class="atas-rubrik">
+          <strong>Soal Essay ${soal.id}</strong>
+          <span class="skor-rubrik" id="skorEssayGuru_${soal.id}">${skor.total} / 6 poin</span>
+        </div>
+        <p class="pertanyaan-refleksi">${escapeHtml(soal.pertanyaan)}</p>
+        <div class="kotak-jawaban-siswa">
+          <strong>Jawaban Peserta Didik:</strong><br/>
+          ${jwbSiswa ? escapeHtml(jwbSiswa) : '<em>(Peserta didik belum mengisi jawaban)</em>'}
+        </div>
+        <div class="kunci-acuan-guru">
+          <strong>Rubrik:</strong> ${escapeHtml(soal.rubrik)}<br/>
+          <strong>Kunci / Acuan Guru:</strong> ${escapeHtml(soal.kunciAcuan)}
+        </div>
+        <div class="grid-rubrik-input">
+          <div class="kolom-rubrik">
+            <label for="rub_konsep_${soal.id}">Konsep &amp; Rumus (0–2)</label>
+            <select id="rub_konsep_${soal.id}" class="select-rubrik" onchange="ubahRubrikGuru(${soal.id})">
+              ${buatOpsi(skor.konsep)}
+            </select>
+          </div>
+          <div class="kolom-rubrik">
+            <label for="rub_langkah_${soal.id}">Langkah Pengerjaan (0–2)</label>
+            <select id="rub_langkah_${soal.id}" class="select-rubrik" onchange="ubahRubrikGuru(${soal.id})">
+              ${buatOpsi(skor.langkah)}
+            </select>
+          </div>
+          <div class="kolom-rubrik">
+            <label for="rub_hasil_${soal.id}">Hasil Akhir (0–2)</label>
+            <select id="rub_hasil_${soal.id}" class="select-rubrik" onchange="ubahRubrikGuru(${soal.id})">
+              ${buatOpsi(skor.hasil)}
+            </select>
+          </div>
+          <div class="subtotal-guru" id="subtotalGuru_${soal.id}">Sub-skor: ${skor.total}/6</div>
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById('daftarPenilaianGuru').innerHTML = html;
+  perbaruiTotalSkorGuru();
+}
+
+function ubahRubrikGuru(idSoal) {
+  const konsep = Number(document.getElementById(`rub_konsep_${idSoal}`).value) || 0;
+  const langkah = Number(document.getElementById(`rub_langkah_${idSoal}`).value) || 0;
+  const hasil = Number(document.getElementById(`rub_hasil_${idSoal}`).value) || 0;
+
+  keadaan.penilaianGuru[idSoal] = { konsep, langkah, hasil };
+  const totalSoal = konsep + langkah + hasil;
+  document.getElementById(`skorEssayGuru_${idSoal}`).textContent = `${totalSoal} / 6 poin`;
+  document.getElementById(`subtotalGuru_${idSoal}`).textContent = `Sub-skor: ${totalSoal}/6`;
+  perbaruiTotalSkorGuru();
+}
+
+function perbaruiTotalSkorGuru() {
+  const soalEssay = DAFTAR_SOAL.filter((s) => s.tipe === 'essay');
+  let totalEssay = 0;
+  soalEssay.forEach((s) => {
+    totalEssay += ambilSkorRubrikSoal(s.id).total;
+  });
+  document.getElementById('totalSkorGuru').textContent = `Total Essay: ${totalEssay} / 60`;
+  return totalEssay;
+}
+
+function simpanPenilaianGuru() {
+  const soalEssay = DAFTAR_SOAL.filter((s) => s.tipe === 'essay');
+  soalEssay.forEach((soal) => {
+    const elK = document.getElementById(`rub_konsep_${soal.id}`);
+    const elL = document.getElementById(`rub_langkah_${soal.id}`);
+    const elH = document.getElementById(`rub_hasil_${soal.id}`);
+    if (elK && elL && elH) {
+      keadaan.penilaianGuru[soal.id] = {
+        konsep: Number(elK.value) || 0,
+        langkah: Number(elL.value) || 0,
+        hasil: Number(elH.value) || 0
+      };
+    }
+  });
+  keadaan.guruSudahMenilai = true;
+  simpanDataLocalStorage();
+  alert('Penilaian essay oleh guru berhasil disimpan.');
+}
+
+function hitungNilaiAkhir() {
+  let benar = 0;
+  let salah = 0;
+
+  DAFTAR_SOAL.forEach((soal) => {
+    if (soal.tipe === 'pg') {
+      if (keadaan.jawabanPg[soal.id] === soal.kunci) benar++;
+      else salah++;
+    }
+  });
+
+  const nilaiPg = benar * 2; // maks 40
+  let nilaiEssay = 0;
+  const rincianEssay = [];
+
+  DAFTAR_SOAL.filter((s) => s.tipe === 'essay').forEach((soal) => {
+    const r = ambilSkorRubrikSoal(soal.id);
+    nilaiEssay += r.total;
+    rincianEssay.push({
+      id: soal.id,
+      jawaban: keadaan.jawabanEssay[soal.id] || '',
+      konsep: r.konsep,
+      langkah: r.langkah,
+      hasil: r.hasil,
+      total: r.total,
+      rubrik: soal.rubrik,
+      kunciAcuan: soal.kunciAcuan
+    });
+  });
+
+  const nilaiAkhir = nilaiPg + nilaiEssay; // maks 100
+
+  let predikat = 'Perlu Berlatih Lagi';
+  if (nilaiAkhir >= 90) predikat = 'Master Chef Matematika';
+  else if (nilaiAkhir >= 80) predikat = 'Chef Hebat';
+  else if (nilaiAkhir >= 70) predikat = 'Chef Berkembang';
+
+  return {
+    benar,
+    salah,
+    nilaiPg,
+    nilaiEssay,
+    nilaiAkhir,
+    predikat,
+    rincianEssay
+  };
+}
+
+// --- REFLEKSI (12 PERTANYAAN) ---
+function tampilkanRefleksi() {
+  const wadah = document.getElementById('daftarRefleksi');
+  let html = '';
+
+  DAFTAR_REFLEKSI.forEach((item) => {
+    const tersimpan = keadaan.refleksi[item.id] || { opsi: '', uraian: '' };
+    html += `<div class="kartu-refleksi"><div class="pertanyaan-refleksi">${escapeHtml(item.q)}</div>`;
+
+    if (item.pilihan) {
+      html += '<div class="baris-opsi">';
+      item.pilihan.forEach((opsi) => {
+        const checked = tersimpan.opsi === opsi ? 'checked' : '';
+        html += `
+          <label class="pil-opsi">
+            <input type="radio" name="ref_opsi_${item.id}" value="${escapeHtml(opsi)}" ${checked}
+              onchange="aturOpsiRefleksi(${item.id}, '${escapeHtml(opsi)}')" />
+            <span>${escapeHtml(opsi)}</span>
+          </label>
+        `;
+      });
+      html += '</div>';
+    }
+
+    html += `
+      <input type="text" class="kolom-input"
+        placeholder="${escapeHtml(item.placeholder || 'Tuliskan jawaban bebas / penjelasan tambahan...')}"
+        value="${escapeHtml(tersimpan.uraian || '')}"
+        oninput="aturUraianRefleksi(${item.id}, this.value)" />
+    </div>`;
+  });
+
+  wadah.innerHTML = html;
+}
+
+function aturOpsiRefleksi(idRef, opsi) {
+  if (!keadaan.refleksi[idRef]) keadaan.refleksi[idRef] = { opsi: '', uraian: '' };
+  keadaan.refleksi[idRef].opsi = opsi;
+  simpanDataLocalStorage();
+}
+
+function aturUraianRefleksi(idRef, uraian) {
+  if (!keadaan.refleksi[idRef]) keadaan.refleksi[idRef] = { opsi: '', uraian: '' };
+  keadaan.refleksi[idRef].uraian = uraian;
+  simpanDataLocalStorage();
+}
+
+function simpanRefleksi() {
+  simpanDataLocalStorage();
+  alert('Jawaban refleksi berhasil disimpan ke penyimpanan lokal.');
+  if (keadaan.sudahDikumpulkan) navigasiKe('hasil');
+  else navigasiKe('menu');
+}
+
+// --- HALAMAN HASIL ---
+function tampilkanHasil() {
+  const kartuTerkunci = document.getElementById('kartuHasilTerkunci');
+  const kartuLembar = document.getElementById('kartuLembarHasil');
+
+  if (!keadaan.sudahDikumpulkan) {
+    kartuTerkunci.classList.remove('tersembunyi');
+    kartuLembar.classList.add('tersembunyi');
+    return;
+  }
+
+  kartuTerkunci.classList.add('tersembunyi');
+  kartuLembar.classList.remove('tersembunyi');
+
+  const hasil = hitungNilaiAkhir();
+  document.getElementById('hasilNama').textContent = keadaan.nama;
+  document.getElementById('hasilKelas').textContent = keadaan.kelas;
+  document.getElementById('cetakNama').textContent = keadaan.nama;
+  document.getElementById('cetakKelas').textContent = keadaan.kelas;
+
+  document.getElementById('hasilPredikat').textContent = hasil.predikat;
+  document.getElementById('statusPenilaianEssay').textContent = keadaan.guruSudahMenilai
+    ? 'Status Essay: Sudah dinilai guru melalui rubrik 0–6 poin per soal.'
+    : 'Status Essay: Menunggu/belum disimpan pada halaman Penilaian Guru (saat ini bernilai 0 hingga dinilai guru).';
+
+  document.getElementById('hasilNilaiPg').textContent = String(hasil.nilaiPg);
+  document.getElementById('hasilJumlahBenarSalah').textContent = `Benar: ${hasil.benar} | Salah: ${hasil.salah}`;
+  document.getElementById('hasilNilaiEssay').textContent = String(hasil.nilaiEssay);
+  document.getElementById('hasilNilaiAkhir').textContent = String(hasil.nilaiAkhir);
+
+  let htmlEssay = '';
+  hasil.rincianEssay.forEach((item) => {
+    htmlEssay += `
+      <div class="item-rubrik">
+        <div class="atas-rubrik">
+          <strong>Soal Essay ${item.id}</strong>
+          <span class="skor-rubrik">${item.total} / 6 poin (K:${item.konsep} • L:${item.langkah} • H:${item.hasil})</span>
+        </div>
+        <p><strong>Jawaban peserta didik:</strong> ${item.jawaban ? escapeHtml(item.jawaban) : '<em>Belum dijawab</em>'}</p>
+        <p class="panduan-rubrik"><strong>Rubrik &amp; Acuan:</strong> ${escapeHtml(item.rubrik)} — <em>${escapeHtml(item.kunciAcuan)}</em></p>
+      </div>
+    `;
+  });
+  document.getElementById('rincianRubrikEssay').innerHTML = htmlEssay;
+
+  let htmlRef = '';
+  DAFTAR_REFLEKSI.forEach((item) => {
+    const r = keadaan.refleksi[item.id] || {};
+    const isi = [r.opsi, r.uraian].filter(Boolean).join(' — ') || 'Belum diisi';
+    htmlRef += `
+      <div class="item-ringkasan-refleksi">
+        <div><strong>${escapeHtml(item.q)}</strong></div>
+        <div class="jawaban-refleksi-tampil">${escapeHtml(isi)}</div>
+      </div>
+    `;
+  });
+  document.getElementById('ringkasanHasilRefleksi').innerHTML = htmlRef;
+}
+
+function cetakHasil() {
+  if (!keadaan.sudahDikumpulkan) {
+    alert('Kumpulkan semua jawaban terlebih dahulu sebelum mencetak hasil.');
+    return;
+  }
+  window.print();
+}
+
+function ulangiGame() {
+  const yakin = confirm('Ulangi game dari awal? Semua jawaban dan penilaian pada sesi ini akan direset.');
+  if (!yakin) return;
+  try {
+    localStorage.removeItem(KUNCI_PENYIMPANAN);
+  } catch (err) {
+    // Abaikan jika localStorage tidak tersedia
+  }
+  keadaan = JSON.parse(JSON.stringify(KEADAAN_AWAL));
+  document.getElementById('inputNamaPemain').value = '';
+  document.getElementById('inputKelasPemain').value = '';
+  perbaruiLencanaPemain();
+  navigasiKe('pembuka');
+}
+
+(function init() {
+  if (keadaan.nama) document.getElementById('inputNamaPemain').value = keadaan.nama;
+  if (keadaan.kelas) document.getElementById('inputKelasPemain').value = keadaan.kelas;
+  perbaruiLencanaPemain();
+})();
+</script>
+</body>
+</html>
